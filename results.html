@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results - Bomu Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Current Vote Results</h1>
+  </header>
+
+  <main>
+    <div id="results"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Home Elections</p>
+  </footer>
+
+  <script>
+    let votes = JSON.parse(localStorage.getItem("votes")) || {};
+    let resultsDiv = document.getElementById("results");
+
+    if(Object.keys(votes).length === 0){
+      resultsDiv.innerHTML = "<p>No votes have been cast yet.</p>";
+    } else {
+      let html = "<ul>";
+      for(let candidate in votes){
+        html += `<li>${candidate}: ${votes[candidate]}</li>`;
+      }
+      html += "</ul>";
+      resultsDiv.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

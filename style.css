@@ -1,0 +1,151 @@
+/* GENERAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(120deg, #d0e6ff, #ffffff);
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background-color: #0055a5;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 2rem;
+}
+
+/* MAIN CONTAINER */
+main {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* WELCOME SECTION */
+.welcome, .vote-section, .about {
+  background: white;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.welcome h2, .vote-section h2, .about h2 {
+  color: #0055a5;
+  margin-bottom: 15px;
+}
+
+/* BUTTONS */
+button, .btn {
+  padding: 12px 25px;
+  margin: 15px 0;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #0055a5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+button:hover, .btn:hover {
+  background-color: #003d7a;
+  transform: translateY(-2px);
+}
+
+/* INPUT */
+input[type=text] {
+  padding: 10px;
+  width: 180px;
+  font-size: 16px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input[type=text]:focus {
+  border-color: #0055a5;
+  box-shadow: 0 0 5px rgba(0,85,165,0.5);
+}
+
+/* CANDIDATES */
+#candidates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.candidate {
+  flex: 1 1 200px;
+  max-width: 200px;
+  padding: 15px;
+  border: 2px solid #0055a5;
+  border-radius: 12px;
+  background-color: #f0f8ff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: bold;
+}
+
+.candidate:hover {
+  background-color: #cceeff;
+  transform: scale(1.05);
+}
+
+.candidate.selected {
+  background-color: #0055a5;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* RESULTS PAGE */
+#results ul {
+  list-style: none;
+  padding: 0;
+}
+
+#results li {
+  background-color: #f0f8ff;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #0055a5;
+  font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  background-color: #0055a5;
+  color: white;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 600px){
+  #candidates {
+    flex-direction: column;
+    align-items: center;
+  }
+}

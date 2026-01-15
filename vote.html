@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote - Bomu Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cast Your Vote</h1>
+  </header>
+
+  <main>
+    <section class="vote-section">
+      <h2>Enter Your 6-Letter ID</h2>
+      <input type="text" id="userId" placeholder="Enter your ID" maxlength="6">
+      <button id="continueBtn">Continue</button>
+
+      <div id="candidates" style="display:none;">
+        <h2>Select a Candidate</h2>
+        <div class="candidate" data-name="Ali" data-party="Blue Party">Ali - Blue Party</div>
+        <div class="candidate" data-name="Fatma" data-party="Red Party">Fatma - Red Party</div>
+        <div class="candidate" data-name="Bilal" data-party="Green Party">Bilal - Green Party</div>
+        <div class="candidate" data-name="Mariam" data-party="Yellow Party">Mariam - Yellow Party</div>
+        <div class="candidate" data-name="Swabrina" data-party="Orange Party">Swabrina - Orange Party</div>
+        <div class="candidate" data-name="Najma" data-party="Purple Party">Najma - Purple Party</div>
+        <div class="candidate" data-name="Ismail" data-party="Pink Party">Ismail - Pink Party</div>
+        <div class="candidate" data-name="AliHashim" data-party="Brown Party">Ali Hashim - Brown Party</div>
+        <div class="candidate" data-name="MariamMw" data-party="Cyan Party">Mariam Mw - Cyan Party</div>
+        <div class="candidate" data-name="Juma" data-party="Grey Party">Juma - Grey Party</div>
+        <button id="voteBtn">Vote</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

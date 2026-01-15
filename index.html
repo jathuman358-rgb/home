@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bomu Voting Portal</title>
+  <meta name="description" content="Vote online for your favorite candidates in our election portal.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>Home Voting Portal</h1>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- WELCOME SECTION -->
+    <section class="welcome">
+      <h2>Welcome to the Voting Portal</h2>
+      <p>Enter your 3-digits ID to continue and cast your vote.</p>
+      <a href="vote.html" class="btn">Start Voting</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+      <h2>About</h2>
+      <p>Our portal allows each to vote safely for their favorite candidates. Each person can vote only once.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH COUNTDOWN -->
+  <footer>
+    <div id="countdown">
+      <h3>Voting Ends In:</h3>
+      <span id="timer">Loading...</span>
+    </div>
+    <p>&copy; 2026 Home Elections. All Rights Reserved.</p>
+  </footer>
+
+  <!-- COUNTDOWN SCRIPT -->
+  <script>
+    // Set countdown end date (30 days from now)
+    const countdownEnd = new Date();
+    countdownEnd.setDate(countdownEnd.getDate() + 30);
+
+    const timer = document.getElementById("timer");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = countdownEnd - now;
+
+      if (diff <= 0) {
+        timer.innerHTML = "Voting has ended!";
+        clearInterval(interval);
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      timer.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    // Update countdown every second
+    const interval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
